@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传统制作工艺 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6;
+            --primary-medium: #d4e8c4;
+            --primary-dark: #8ab661;
+            --accent-color: #5a7d3c;
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #ffffff;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        
+        .breadcrumb a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页面头部 */
+        .page-header {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 通用标题样式 */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-dark);
+            margin-top: 0.5rem;
+        }
+        
+        /* 工艺总览卡片 */
+        .overview {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        /* 工序步骤列表 */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .step-card {
+            display: flex;
+            gap: 2rem;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-desc {
+            margin-bottom: 1rem;
+            color: var(--text-medium);
+        }
+        
+        .step-detail {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        /* 技艺传承人 */
+        .master {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .master-avatar {
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-color);
+        }
+        
+        .master-info {
+            flex: 1;
+        }
+        
+        /* 工艺特点 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-item {
+            background-color: var(--primary-medium);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .step-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .master {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 面包屑导航 -->
+        <div class="breadcrumb">
+            <a href="index.html">首页</a> &gt; 
+            <a href="culture.html">茶文化</a> &gt; 
+            <span>传统制作工艺</span>
+        </div>
+
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1>蒙顶黄芽传统制作工艺</h1>
+            <p>八道工序 · 匠心传承 · 非遗技艺</p>
+        </div>
+
+        <!-- 工艺总览 -->
+        <div class="overview">
+            <h2 class="section-title">工艺概览</h2>
+            <p>蒙顶黄芽的制作工艺极为繁复，需经八道核心工序，历时数日方能完成。整个工艺以“闷黄”为核心，通过控制温度和湿度，促使茶叶内含物质缓慢转化，形成黄茶特有的“黄汤黄叶”和甜醇口感。2008年，蒙顶黄芽传统制作技艺被列入国家级非物质文化遗产名录。</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">8道</div>
+                    <div>核心工序</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">72小时</div>
+                    <div>平均耗时</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30年+</div>
+                    <div>传承人经验</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 八道工序 -->
+        <h2 class="section-title">八道工序详解</h2>
+        <div class="process-steps">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">采摘</h3>
+                    <p class="step-desc">清明前后，采摘蒙顶山海拔800米以上生态茶园的一芽一叶初展，要求芽头肥壮、匀整、无病虫害。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 采摘时间：清明前3-5天；标准：一芽一叶初展；要求：鲜叶嫩度一致，无红变。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">杀青</h3>
+                    <p class="step-desc">高温快速破坏鲜叶中酶的活性，防止多酚类氧化，同时散发青草气，促进茶香形成。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 锅温200-220℃，投叶量0.5-0.8kg，时间3-5分钟，至叶色暗绿，手捏成团有弹性。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">初包</h3>
+                    <p class="step-desc">将杀青叶用草纸包裹，利用余热使叶内水分重新分布，促进多酚类非酶性氧化，形成黄茶特有的色香味。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 包裹后堆温30-35℃，时间40-60分钟，至叶色由绿转黄。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">复炒</h3>
+                    <p class="step-desc">再次炒制，进一步散发水分，固定已形成的品质，同时为后续闷黄创造条件。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 锅温150-180℃，时间2-3分钟，至叶色转黄，香气显露。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3 class="step-title">复包</h3>
+                    <p class="step-desc">第二次包裹闷黄，促使内含物质进一步转化，加深黄汤黄叶特征，发展甜醇滋味。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 堆温30-35℃，时间50-70分钟，至叶色金黄，甜香明显。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3 class="step-title">三炒</h3>
+                    <p class="step-desc">第三次炒制，定型并继续蒸发水分，使茶叶外形紧结，香气稳定。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 锅温120-150℃，时间2分钟，至茶叶含水量约20%。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3 class="step-title">堆积摊放</h3>
+                    <p class="step-desc">将茶叶堆积在竹匾中，自然摊放，使水分均匀，继续缓慢氧化，形成醇和口感。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 室温摊放4-6小时，至茶叶回软，香气清甜。
+                    </div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <h3 class="step-title">烘焙</h3>
+                    <p class="step-desc">低温慢烘，彻底干燥，发展香气，固定品质，便于保存。</p>
+                    <div class="step-detail">
+                        <strong>关键参数：</strong> 烘焙温度80-100℃，时间20-30分钟，至含水量≤6%，手捻成末。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技艺传承人 -->
+        <div class="master">
+            <div class="master-avatar">🍃</div>
+            <div class="master-info">
+                <h2 class="section-title">技艺传承人</h2>
+                <p><strong>张明远</strong>，蒙顶黄芽传统制作技艺省级非物质文化遗产代表性传承人。从事制茶40余年，坚守古法，培养徒弟20余人。张师傅常说：“制茶如育人，急不得，燥不得，每一步都要用心感受茶叶的变化。”</p>
+                <p>在他的带领下，蒙顶黄芽的传统工艺得以完整保留，并不断创新，让千年茶香继续飘香。</p>
+                <a href="#" class="btn" style="margin-top: 1rem;">了解更多传承故事</a>
+            </div>
+        </div>
+
+        <!-- 工艺特点 -->
+        <h2 class="section-title">工艺特点</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>🌱 闷黄核心</h3>
+                <p>通过控制温度和湿度，促使多酚类缓慢氧化，形成黄茶特有的“黄汤黄叶”和醇和口感。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🔥 低温慢烘</h3>
+                <p>采用低温长时间烘焙，最大限度保留茶叶活性成分，发展甜香，避免高火味。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🍃 手工精制</h3>
+                <p>全程手工操作，全凭经验丰富的制茶师傅根据茶叶状态调整参数，确保每一批茶叶品质稳定。</p>
+            </div>
+            <div class="feature-item">
+                <h3>⏳ 时间沉淀</h3>
+                <p>从采摘到成品需经历数日，每一道工序都需要耐心等待，时间赋予了茶叶独特的韵味。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+              <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

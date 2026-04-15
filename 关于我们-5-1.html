@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>荣誉资质 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6;
+            --primary-medium: #d4e8c4;
+            --primary-dark: #8ab661;
+            --accent-color: #5a7d3c;
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #ffffff;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        
+        .breadcrumb a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页面头部 */
+        .page-header {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 通用标题样式 */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-dark);
+            margin-top: 0.5rem;
+        }
+        
+        /* 荣誉卡片网格 */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .honor-card {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .honor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .honor-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .honor-title {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .honor-year {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+        }
+        
+        .honor-desc {
+            font-size: 0.95rem;
+        }
+        
+        /* 时间线（发展里程碑） */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-dark);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        /* 权威认证 */
+        .certifications {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .cert-item {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* 媒体报道 */
+        .media {
+            margin-bottom: 3rem;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .media-card {
+            background-color: var(--primary-medium);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+                padding-left: 70px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-year {
+                left: 30px;
+                transform: translateY(-50%);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 面包屑导航 -->
+        <div class="breadcrumb">
+            <a href="index.html">首页</a> &gt; 
+            <a href="about.html">关于我们</a> &gt; 
+            <span>荣誉资质</span>
+        </div>
+
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1>荣誉资质</h1>
+            <p>权威认证 · 国际奖项 · 行业认可</p>
+        </div>
+
+        <!-- 荣誉卡片（主要奖项） -->
+        <h2 class="section-title">主要奖项</h2>
+        <div class="honors-grid">
+            <div class="honor-card">
+                <div class="honor-icon">🏆</div>
+                <div class="honor-title">世界茶博会金奖</div>
+                <div class="honor-year">2022年</div>
+                <div class="honor-desc">蒙顶黄芽在迪拜世界茶叶博览会上荣获金奖，品质获国际专家高度评价。</div>
+            </div>
+            <div class="honor-card">
+                <div class="honor-icon">⭐</div>
+                <div class="honor-title">消费者信赖品牌</div>
+                <div class="honor-year">2023年</div>
+                <div class="honor-desc">中国茶行业年度评选“消费者信赖品牌”称号，市场口碑卓越。</div>
+            </div>
+            <div class="honor-card">
+                <div class="honor-icon">🌾</div>
+                <div class="honor-title">有机产品认证</div>
+                <div class="honor-year">2013年首次认证，连续10年保持</div>
+                <div class="honor-desc">茶园获得国家有机产品认证，确保茶叶纯净无污染。</div>
+            </div>
+            <div class="honor-card">
+                <div class="honor-icon">📜</div>
+                <div class="honor-title">非遗传承基地</div>
+                <div class="honor-year">2016年</div>
+                <div class="honor-desc">被授予“蒙顶黄芽传统制作技艺非物质文化遗产传承基地”称号。</div>
+            </div>
+        </div>
+
+        <!-- 时间线（发展里程碑荣誉） -->
+        <h2 class="section-title">荣誉里程碑</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>四川省著名商标</h3>
+                    <p>蒙顶黄芽品牌被认定为四川省著名商标，品牌价值进一步提升。</p>
+                </div>
+                <div class="timeline-year">2018年</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>中国国际茶博会金奖</h3>
+                    <p>在杭州中国国际茶业博览会上，蒙顶黄芽斩获金奖，成为展会焦点。</p>
+                </div>
+                <div class="timeline-year">2019年</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>农产品地理标志登记</h3>
+                    <p>蒙顶黄芽获国家农产品地理标志登记保护，原产地身份得到官方确认。</p>
+                </div>
+                <div class="timeline-year">2020年</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>全国名特优新农产品</h3>
+                    <p>入选全国名特优新农产品名录，代表中国优质农产品形象。</p>
+                </div>
+                <div class="timeline-year">2021年</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>世界绿茶协会金奖</h3>
+                    <p>在日本静冈世界绿茶评比中，蒙顶黄芽荣获最高金奖，国际影响力持续扩大。</p>
+                </div>
+                <div class="timeline-year">2023年</div>
+            </div>
+        </div>
+
+        <!-- 权威认证 -->
+        <div class="certifications">
+            <h2 class="section-title">权威认证</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <strong>ISO 22000</strong><br>食品安全管理体系认证
+                </div>
+                <div class="cert-item">
+                    <strong>HACCP</strong><br>危害分析与关键控制点认证
+                </div>
+                <div class="cert-item">
+                    <strong>有机产品认证</strong><br>中绿华夏有机认证
+                </div>
+                <div class="cert-item">
+                    <strong>地理标志产品</strong><br>国家地理标志保护产品
+                </div>
+            </div>
+        </div>
+
+        <!-- 媒体报道 -->
+        <div class="media">
+            <h2 class="section-title">媒体报道</h2>
+            <div class="media-grid">
+                <div class="media-card">
+                    <h3>央视《茶·中国》专题报道</h3>
+                    <p>2022年，央视纪录片《茶·中国》深入蒙顶山，专题介绍蒙顶黄芽的传统工艺与文化传承。</p>
+                </div>
+                <div class="media-card">
+                    <h3>《人民日报》刊文点赞</h3>
+                    <p>2023年，《人民日报》以“千年贡茶焕新生”为题，报道蒙顶黄芽品牌发展历程。</p>
+                </div>
+                <div class="media-card">
+                    <h3>日本NHK纪录片</h3>
+                    <p>日本NHK电视台拍摄《中国茶之旅》，将蒙顶黄芽作为黄茶代表向全球观众介绍。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+              <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

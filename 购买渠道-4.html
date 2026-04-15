@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购买渠道 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6; /* 主背景浅绿 */
+            --primary-medium: #d4e8c4; /* 中等绿 */
+            --primary-dark: #8ab661; /* 深绿 */
+            --accent-color: #5a7d3c; /* 强调色 */
+            --text-dark: #333333; /* 深色文字 */
+            --text-medium: #666666; /* 中等文字 */
+            --text-light: #ffffff; /* 浅色文字 */
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 购买标题区域 */
+        .purchase-header {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .purchase-header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .purchase-header p {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 购买指南 */
+        .purchase-guide {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 3rem;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+        }
+        
+        .guide-tips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .guide-tip {
+            background-color: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 200px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .guide-tip h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+        
+        /* 线上购买区域 */
+        .online-purchase {
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary-dark);
+            margin: 0.5rem auto;
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .platform-card {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .platform-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .platform-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .platform-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .platform-features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .platform-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        /* 价格对比 */
+        .price-comparison {
+            background-color: var(--primary-medium);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--primary-dark);
+        }
+        
+        .comparison-table th {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            font-weight: bold;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        /* 线下购买区域 */
+        .offline-purchase {
+            margin-bottom: 4rem;
+        }
+        
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .store-card {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .store-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-title span {
+            margin-right: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .store-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .store-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* 地图区域 */
+        .store-map {
+            height: 200px;
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+        }
+        
+        /* 会员优惠 */
+        .membership {
+            background-color: var(--primary-medium);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        
+        .membership-benefits {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            background-color: var(--primary-light);
+            padding: 2rem;
+            border-radius: 8px;
+            width: 250px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .benefit-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .guide-tips {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .guide-tip {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .nav-links {
+                display: none; /* 简化移动端导航 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html" style="color: var(--accent-color);">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main>
+        <!-- 购买标题区域 -->
+        <section class="purchase-header">
+            <h1>购买渠道</h1>
+            <p>多种购买方式，便捷获取正宗蒙顶黄芽</p>
+        </section>
+
+        <!-- 购买指南 -->
+        <section class="purchase-guide">
+            <h2 class="section-title">购买指南</h2>
+            <p>为确保您购买到正宗的蒙顶黄芽，请参考以下建议</p>
+            
+            <div class="guide-tips">
+                <div class="guide-tip">
+                    <h3>认准产地</h3>
+                    <p>确保产品产自四川蒙顶山原产地</p>
+                </div>
+                <div class="guide-tip">
+                    <h3>查看认证</h3>
+                    <p>选择有地理标志认证的产品</p>
+                </div>
+                <div class="guide-tip">
+                    <h3>辨别外观</h3>
+                    <p>正品外形扁直，芽毫显露，色泽微黄</p>
+                </div>
+                <div class="guide-tip">
+                    <h3>选择渠道</h3>
+                    <p>优先选择官方授权渠道购买</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 线上购买区域 -->
+        <section class="online-purchase">
+            <h2 class="section-title">线上购买</h2>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-logo">🛒</div>
+                    <h3 class="platform-title">官方商城</h3>
+                    <p>直接从官方渠道购买，品质保证，售后无忧</p>
+                    <ul class="platform-features">
+                        <li>正品保证，假一赔十</li>
+                        <li>全场包邮，快速配送</li>
+                        <li>会员专属优惠</li>
+                        <li>专业客服一对一服务</li>
+                    </ul>
+                    <a href="购买渠道-4-1.html" class="btn">进入商城</a>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">🔍</div>
+                    <h3 class="platform-title">电商平台</h3>
+                    <p>在主流电商平台官方旗舰店购买</p>
+                    <ul class="platform-features">
+                        <li>天猫官方旗舰店</li>
+                        <li>京东自营专区</li>
+                        <li>苏宁易购官方店</li>
+                        <li>拼多多品牌专营</li>
+                    </ul>
+                    <a href="#" class="btn">查看平台</a>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-logo">📱</div>
+                    <h3 class="platform-title">社交媒体</h3>
+                    <p>通过社交媒体平台直接购买</p>
+                    <ul class="platform-features">
+                        <li>微信公众号商城</li>
+                        <li>抖音直播带货</li>
+                        <li>小红书官方店铺</li>
+                        <li>微博粉丝专属优惠</li>
+                    </ul>
+                    <a href="#" class="btn">关注我们</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 价格对比 -->
+        <section class="price-comparison">
+            <h2 class="section-title">价格对比</h2>
+            <p style="text-align: center; margin-bottom: 1rem;">不同渠道价格参考（以200g经典装为例）</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>购买渠道</th>
+                        <th>价格</th>
+                        <th>配送方式</th>
+                        <th>优惠活动</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>官方商城</td>
+                        <td class="price">¥***</td>
+                        <td>顺丰包邮</td>
+                        <td>新用户立减**元</td>
+                    </tr>
+                    <tr>
+                        <td>天猫旗舰店</td>
+                        <td class="price">¥***</td>
+                        <td>普通快递</td>
+                        <td>满***减**</td>
+                    </tr>
+                    <tr>
+                        <td>京东自营</td>
+                        <td class="price">¥***</td>
+                        <td>京东物流</td>
+                        <td>PLUS会员**折</td>
+                    </tr>
+                    <tr>
+                        <td>线下专卖店</td>
+                        <td class="price">¥***</td>
+                        <td>自提</td>
+                        <td>买*送*</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 线下购买区域 -->
+        <section class="offline-purchase">
+            <h2 class="section-title">线下购买</h2>
+            <div class="stores-grid">
+                <div class="store-card">
+                    <h3 class="store-title"><span>🏪</span> 专卖店</h3>
+                    <div class="store-info">
+                        <p><strong>地址：</strong>四川省雅安市蒙顶山茶文化街18号</p>
+                        <p><strong>营业时间：</strong>9:00-18:00</p>
+                        <p><strong>联系电话：</strong>0835-1234567</p>
+                    </div>
+                    <p>专卖店提供全系列产品试饮，专业茶艺师现场讲解，支持定制礼品包装。</p>
+                    <div class="store-map"><img src="00.jpg" width="310" height="200" alt=""/> </div>
+                </div>
+                <div class="store-card">
+                    <h3 class="store-title"><span>🏬</span> 合作经销商</h3>
+                    <div class="store-info">
+                        <p><strong>覆盖城市：</strong>北京、上海、广州、成都、杭州等20+城市</p>
+                        <p><strong>合作商场：</strong>高端百货、茶文化体验馆、特色农产品店</p>
+                    </div>
+                    <p>与全国优质茶叶经销商合作，确保您在当地也能购买到正品蒙顶黄芽。</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">查找附近店铺</a>
+                </div>
+                <div class="store-card">
+                    <h3 class="store-title"><span>🎁</span> 礼品定制</h3>
+                    <div class="store-info">
+                        <p><strong>服务内容：</strong>企业礼品、商务礼品、婚庆礼品定制</p>
+                        <p><strong>定制周期：</strong>3-7个工作日</p>
+                        <p><strong>起订量：</strong>10份起订</p>
+                    </div>
+                    <p>提供专业礼品定制服务，可根据客户需求设计专属包装和搭配方案。</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">咨询定制</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 会员优惠 -->
+        <section class="membership">
+            <h2 class="section-title">会员专享</h2>
+            <p>注册成为会员，享受更多专属权益</p>
+            
+            <div class="membership-benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎁</div>
+                    <h3 class="benefit-title">新客礼遇</h3>
+                    <p>首次注册即送50元优惠券，首单享包邮</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3 class="benefit-title">会员折扣</h3>
+                    <p>会员专享95折优惠，生日月额外88折</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h3 class="benefit-title">专属配送</h3>
+                    <p>会员享受优先发货，部分区域次日达</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3 class="benefit-title">新品体验</h3>
+                    <p>优先体验新品，参与产品评测赢好礼</p>
+                </div>
+            </div>
+            
+            <a href="注册-6.html" class="btn" style="margin-top: 2rem;">立即注册</a>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙顶山专卖店 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6;
+            --primary-medium: #d4e8c4;
+            --primary-dark: #8ab661;
+            --accent-color: #5a7d3c;
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #ffffff;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        
+        .breadcrumb a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页面头部 */
+        .page-header {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 通用标题样式 */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-dark);
+            margin-top: 0.5rem;
+        }
+        
+        /* 门店信息卡片 */
+        .store-card {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .store-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .store-image {
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+        }
+        
+        .store-details p {
+            margin-bottom: 0.8rem;
+        }
+        
+        /* 交通指引 */
+        .transport {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .transport-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .transport-item {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        /* 服务项目 */
+        .services {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .service-item {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* 营业时间 */
+        .hours {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hours-table {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .hours-table td {
+            padding: 0.5rem;
+        }
+        
+        /* 顾客评价 */
+        .reviews {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .review-item {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .review-stars {
+            color: #f5b042;
+        }
+        
+        /* 预约表单 */
+        .appointment {
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--primary-dark);
+            border-radius: 4px;
+            background-color: var(--primary-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .store-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 面包屑导航 -->
+        <div class="breadcrumb">
+            <a href="index.html">首页</a> &gt; 
+            <a href="purchase.html">购买渠道</a> &gt; 
+            <span>蒙顶山专卖店</span>
+        </div>
+
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1>蒙顶山专卖店</h1>
+            <p>体验正宗蒙顶黄芽，感受千年茶文化</p>
+        </div>
+
+        <!-- 门店信息 -->
+        <div class="store-card">
+            <h2 class="section-title">门店信息</h2>
+            <div class="store-grid">
+                <div class="store-image"><img src="5.jpg" width="530" height="260" alt=""/>
+                </div>
+                <div class="store-details">
+                    <p><strong>📍 地址：</strong>四川省雅安市名山区蒙顶山大道88号</p>
+                    <p><strong>📞 电话：</strong>0835-3221234</p>
+                    <p><strong>📧 邮箱：</strong>store@mengdinghuangya.com</p>
+                    <p><strong>🏢 店面特色：</strong>店内设有品茶区、文化展示区、产品陈列区，提供专业茶艺师现场冲泡讲解，可体验不同年份、不同等级的蒙顶黄芽。</p>
+                    <p><strong>🎁 专属优惠：</strong>到店购买可享受9折优惠，并赠送品鉴装一份（限首次到店）。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 交通指引 -->
+        <div class="transport">
+            <h2 class="section-title">交通指引</h2>
+            <div class="transport-options">
+                <div class="transport-item">
+                    <h3>🚗 自驾</h3>
+                    <p>导航搜索“蒙顶山茶文化街”，店铺位于主街18号，门口有免费停车位。</p>
+                </div>
+                <div class="transport-item">
+                    <h3>🚌 公交</h3>
+                    <p>乘坐1路、3路、5路至“蒙顶山茶文化街”站下车，步行200米即到。</p>
+                </div>
+                <div class="transport-item">
+                    <h3>🚄 高铁</h3>
+                    <p>雅安站下车，换乘旅游专线（蒙顶山方向），约40分钟可达。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 服务项目 -->
+        <div class="services">
+            <h2 class="section-title">服务项目</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3>🍵 免费品茶</h3>
+                    <p>到店可免费品鉴三款蒙顶黄芽，由专业茶艺师冲泡讲解。</p>
+                </div>
+                <div class="service-item">
+                    <h3>📦 现场包装</h3>
+                    <p>提供礼品包装服务，可根据需求定制包装盒和手提袋。</p>
+                </div>
+                <div class="service-item">
+                    <h3>🚚 全国配送</h3>
+                    <p>购买满500元可享受顺丰包邮，方便外地顾客。</p>
+                </div>
+                <div class="service-item">
+                    <h3>🎓 茶艺培训</h3>
+                    <p>定期举办茶艺课程，学习冲泡技巧和茶文化知识。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 营业时间 -->
+        <div class="hours">
+            <h2 class="section-title">营业时间</h2>
+            <table class="hours-table">
+                <tr><td><strong>周一至周五：</strong></td><td>9:00 - 18:00</td></tr>
+                <tr><td><strong>周六至周日：</strong></td><td>9:30 - 19:00</td></tr>
+                <tr><td><strong>法定节假日：</strong></td><td>正常营业（春节除外）</td></tr>
+                <tr><td><strong>春节假期：</strong></td><td>除夕至初四休息，初五恢复营业</td></tr>
+            </table>
+        </div>
+
+        <!-- 顾客评价 -->
+        <div class="reviews">
+            <h2 class="section-title">顾客评价</h2>
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <p>“环境雅致，茶艺师讲解很专业，品尝了不同年份的黄芽，收获满满。买了几盒送朋友，包装很精美。”</p>
+                <span>—— 茶友·王女士</span>
+            </div>
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <p>“专门从成都开车过来，店里服务很好，买了两斤经典装，还送了小礼品。以后还会再来。”</p>
+                <span>—— 张先生</span>
+            </div>
+            <div class="review-item">
+                <div class="review-stars">★★★★☆</div>
+                <p>“位置好找，茶品正宗，就是周末人有点多，建议提前预约。”</p>
+                <span>—— 李小姐</span>
+            </div>
+        </div>
+
+        <!-- 预约到店 -->
+        <div class="appointment">
+            <h2 class="section-title">预约到店</h2>
+            <p>为避免排队等候，建议提前预约。预约后可享受优先品茶和专属导购服务。</p>
+            <form>
+                <div class="form-group">
+                    <label>姓名 *</label>
+                    <input type="text" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label>联系电话 *</label>
+                    <input type="tel" placeholder="请输入手机号码">
+                </div>
+                <div class="form-group">
+                    <label>预约日期 *</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>预约时段 *</label>
+                    <select>
+                        <option>9:00-11:00</option>
+                        <option>11:00-14:00</option>
+                        <option>14:00-17:00</option>
+                        <option>17:00-19:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>备注（可选）</label>
+                    <textarea rows="3" placeholder="如有特殊需求，请注明"></textarea>
+                </div>
+                <button type="submit" class="btn">提交预约</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙顶黄芽 - 中国传统名茶</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6; /* 主背景浅绿 */
+            --primary-medium: #d4e8c4; /* 中等绿 */
+            --primary-dark: #8ab661; /* 深绿 */
+            --accent-color: #5a7d3c; /* 强调色 */
+            --text-dark: #333333; /* 深色文字 */
+            --text-medium: #666666; /* 中等文字 */
+            --text-light: #ffffff; /* 浅色文字 */
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 0;
+            min-height: 70vh;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 2rem;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 产品特色区域 */
+        .features {
+            padding: 4rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--primary-light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        /* 茶文化区域 */
+        .culture {
+            padding: 4rem 0;
+        }
+        
+        .culture-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .culture-text {
+            flex: 1;
+        }
+        
+        .culture-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .culture-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 2rem;
+            }
+            
+            .culture-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none; /* 简化移动端导航 */
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main>
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>蒙顶黄芽<br>千年贡茶，茶中珍品</h1>
+                <p class="subtitle">源自四川蒙顶山，中国传统名茶，以其独特的"黄汤黄叶"和甘醇口感闻名于世。</p>
+                <a href="首页-1-1.html" class="btn">了解更多</a>
+            </div>
+            <div class="hero-image">
+                <!-- 茶叶图片占位 -->
+                <div style="width:100%; height:400px; background-color:#d4e8c4; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#5a7d3c; font-size:1.2rem;"><img src="0.jpg" width="100%" height="400" alt=""/>
+                </div>
+            </div>
+        </section>
+
+        <!-- 产品特色区域 -->
+        <section class="features">
+            <h2 class="section-title">产品特色</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">优质原料</h3>
+                    <p>精选蒙顶山海拔800米以上优质茶园，采摘清明前后一芽一叶初展。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3 class="feature-title">传统工艺</h3>
+                    <p>遵循古法制作，历经杀青、初包、复炒、复包、三炒、堆积摊放、四炒、烘焙八道工序。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍵</div>
+                    <h3 class="feature-title">独特风味</h3>
+                    <p>汤色黄亮透碧，香甜鲜嫩，甘醇鲜爽，叶底全芽匀整，呈嫩黄色。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3 class="feature-title">千年贡品</h3>
+                    <p>自唐代起即为贡茶，历史悠久，是中国黄茶中的极品。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 茶文化区域 -->
+        <section class="culture">
+            <h2 class="section-title">茶文化传承</h2>
+            <div class="culture-content">
+                <div class="culture-text">
+                    <p>蒙顶黄芽产自四川省雅安市蒙顶山，是中国最古老的名茶之一，距今已有两千多年历史。</p>
+                    <p>自唐代起，蒙顶黄芽就被列为贡品，专供皇室享用。其制作工艺独特，属于轻发酵茶，既有绿茶的鲜爽，又有黄茶特有的醇和。</p>
+                    <p>蒙顶黄芽的采制极为讲究，须在清明前后采摘肥壮饱满的一芽一叶初展，经过复杂工艺精制而成。成品茶外形扁直，芽毫毕露，色泽微黄，甜香浓郁。</p>
+                    <p>冲泡后，茶汤黄亮透碧，滋味鲜醇，叶底全芽匀整，呈嫩黄色。其独特的"黄汤黄叶"特征，是黄茶中的典型代表。</p>
+                    <a href="制作工艺-3-1.html" class="btn" style="margin-top: 1.5rem;">探索茶文化</a>
+                </div>
+                <div class="culture-image">
+                    <!-- 茶文化图片占位 -->
+                    <div style="width:100%; height:300px; background-color:#d4e8c4; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#5a7d3c; font-size:1.2rem;"><img src="8.jpg" width="878" height="300" alt=""/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">产品介绍</a></li>
+                    <li><a href="#">茶文化</a></li>
+                    <li><a href="#">购买渠道</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

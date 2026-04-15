@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品详细介绍 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6;
+            --primary-medium: #d4e8c4;
+            --primary-dark: #8ab661;
+            --accent-color: #5a7d3c;
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #ffffff;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* 页面标题区域 */
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: var(--primary-medium);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 通用标题样式 */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-dark);
+            margin: 0.5rem auto;
+        }
+        
+        /* 产品概览区域 */
+        .product-overview {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+        
+        .overview-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .overview-text {
+            flex: 1;
+        }
+        
+        .overview-text p {
+            margin-bottom: 1rem;
+        }
+        
+        /* 规格参数网格 */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .spec-card {
+            background-color: var(--primary-medium);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .spec-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        /* 详细特点 */
+        .features-section {
+            background-color: var(--primary-medium);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-item {
+            background-color: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .feature-item h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        /* 工艺介绍 */
+        .process-section {
+            margin-bottom: 4rem;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 180px;
+            background-color: var(--primary-medium);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            line-height: 35px;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* 品鉴指南 */
+        .tasting-guide {
+            background-color: var(--primary-medium);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+        
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .guide-item {
+            background-color: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* 储存方法 */
+        .storage-section {
+            margin-bottom: 4rem;
+        }
+        
+        .storage-content {
+            background-color: var(--primary-medium);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .product-overview {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main>
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1>蒙顶黄芽·产品详解</h1>
+            <p>源自蒙顶山核心产区，传承千年工艺，品味自然馈赠</p>
+        </div>
+
+        <!-- 产品概览 -->
+        <div class="product-overview">
+            <div class="overview-image">
+                <div style="width:100%; height:300px; background-color:#d4e8c4; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#5a7d3c; font-size:1rem;"><img src="6.jpg" width="100%" height="300" alt=""/>
+                </div>
+            </div>
+            <div class="overview-text">
+                <h2 class="section-title" style="text-align: left;">产品简介</h2>
+                <p>蒙顶黄芽属黄茶类，产自四川雅安蒙顶山海拔800-1200米生态茶园。其外形扁直匀整，芽毫显露，色泽微黄；冲泡后汤色黄亮透碧，甜香鲜嫩，滋味甘醇鲜爽，叶底全芽匀整，呈嫩黄色。自唐代起即为贡茶，是中国黄茶中的珍品。</p>
+                <p>蒙顶黄芽采用传统“闷黄”工艺，历经八道工序精制而成，既保留了绿茶的鲜爽，又具有黄茶特有的醇和，是茶叶中难得的温和型茶品，适合各类人群长期饮用。</p>
+            </div>
+        </div>
+
+        <!-- 规格参数 -->
+        <h2 class="section-title">规格参数</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h3>产地</h3>
+                <p>四川·雅安·蒙顶山</p>
+                <p>海拔800-1200米生态茶园</p>
+            </div>
+            <div class="spec-card">
+                <h3>原料标准</h3>
+                <p>清明前后采摘</p>
+                <p>一芽一叶初展或单芽</p>
+            </div>
+            <div class="spec-card">
+                <h3>制作工艺</h3>
+                <p>传统“闷黄”工艺</p>
+                <p>八道工序精制</p>
+            </div>
+            <div class="spec-card">
+                <h3>品质特征</h3>
+                <p>外形：扁直匀整，芽毫显露，色泽微黄</p>
+                <p>汤色：黄亮透碧，清澈明亮</p>
+                <p>香气：甜香鲜嫩，持久悠长</p>
+                <p>滋味：甘醇鲜爽，回味生津</p>
+                <p>叶底：全芽匀整，嫩黄明亮</p>
+            </div>
+        </div>
+
+        <!-- 产品特点 -->
+        <div class="features-section">
+            <h2 class="section-title">产品特点</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>🌱 原产地保护</h3>
+                    <p>产自蒙顶山核心产区，优越的自然环境（云雾多、湿度大、土壤肥沃）赋予茶叶独特的品质，是国家地理标志保护产品。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🍃 传统工艺</h3>
+                    <p>严格遵循古法“闷黄”工艺，通过控制温湿度促使茶叶内含物质转化，形成黄茶“黄汤黄叶”的典型特征和甜醇口感。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>👑 历史底蕴</h3>
+                    <p>自唐代起即为贡茶，历代文人墨客多有赞誉，文化底蕴深厚，是中国茶文化的重要代表。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🍵 温和养胃</h3>
+                    <p>经轻微发酵，茶多酚部分氧化，对胃黏膜刺激性小，适合肠胃敏感人群及长期饮用。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 制作工艺 -->
+        <div class="process-section">
+            <h2 class="section-title">传统制作工艺</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>杀青</h3>
+                    <p>高温破坏酶活性，保持茶叶绿色，散发青草气。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>初包</h3>
+                    <p>用草纸包裹，利用余热进行闷黄，促进内含物转化。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>复炒</h3>
+                    <p>再次翻炒，进一步挥发水分，巩固品质。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>复包</h3>
+                    <p>二次闷黄，加深色泽，发展甜香。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3>三炒</h3>
+                    <p>第三次炒制，使茶叶充分干燥。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <h3>堆积摊放</h3>
+                    <p>自然堆放，让香气和滋味进一步融合。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">7</div>
+                    <h3>四炒</h3>
+                    <p>最后一次炒制，固定外形，提升香气。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">8</div>
+                    <h3>烘焙</h3>
+                    <p>低温慢烘，充分提香，便于保存。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 品鉴指南 -->
+        <div class="tasting-guide">
+            <h2 class="section-title">品鉴指南</h2>
+            <div class="guide-grid">
+                <div class="guide-item">
+                    <h3>观外形</h3>
+                    <p>干茶扁直匀整，芽毫毕露，色泽微黄有光泽，无杂质。</p>
+                </div>
+                <div class="guide-item">
+                    <h3>闻香气</h3>
+                    <p>干茶有清幽甜香，冲泡后香气鲜嫩，带有花果香，持久不散。</p>
+                </div>
+                <div class="guide-item">
+                    <h3>看汤色</h3>
+                    <p>茶汤黄亮透碧，清澈明亮，如琥珀般温润。</p>
+                </div>
+                <div class="guide-item">
+                    <h3>尝滋味</h3>
+                    <p>入口鲜醇甘爽，无苦涩感，回味悠长，叶底嫩黄匀整。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 冲泡建议 -->
+        <div class="storage-section">
+            <h2 class="section-title">冲泡建议</h2>
+            <div class="storage-content">
+                <p><strong>茶具选择：</strong>推荐使用白瓷盖碗或透明玻璃杯，便于观赏茶汤色泽和叶底。</p>
+                <p><strong>水温控制：</strong>85-90℃为宜，水温过高易使茶汤变苦，过低则香气不显。</p>
+                <p><strong>投茶量：</strong>一般3-5克，根据个人口味调整。</p>
+                <p><strong>冲泡方法：</strong>采用上投法（先注水后投茶）或中投法，第一泡浸泡1-2分钟，后续每泡适当延长时间。可连续冲泡4-5次，每一泡都有不同风味。</p>
+            </div>
+        </div>
+
+        <!-- 储存方法 -->
+        <div class="storage-section">
+            <h2 class="section-title">储存方法</h2>
+            <div class="storage-content">
+                <p>蒙顶黄芽宜密封、避光、低温、干燥保存。建议使用铝箔袋或密封罐封装，放入冰箱冷藏（0-5℃），避免与异味物品混放。开封后应尽快饮用，以保证最佳风味。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+              <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 学生毕业设计</p>
+        </div>
+    </footer>
+</body>
+</html>

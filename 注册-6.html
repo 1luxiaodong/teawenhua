@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - 蒙顶黄芽</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+        
+        /* 配色方案 */
+        :root {
+            --primary-light: #f0f7e6;
+            --primary-medium: #d4e8c4;
+            --primary-dark: #8ab661;
+            --accent-color: #5a7d3c;
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #ffffff;
+            --error-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: var(--primary-medium);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* 主内容区 */
+        main {
+            margin-top: 80px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem 3rem;
+        }
+        
+        /* 注册卡片 */
+        .register-card {
+            background-color: var(--primary-medium);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .register-header h1 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-header p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--primary-dark);
+            border-radius: 6px;
+            background-color: var(--text-light);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(90, 125, 60, 0.1);
+        }
+        
+        .form-group .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        
+        .form-group.error input {
+            border-color: var(--error-color);
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+        
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 提示信息 */
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+        
+        .form-footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-section a:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .register-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">蒙顶黄芽</a>
+            <ul class="nav-links">
+                <li><a href="首页-1.html">首页</a></li>
+                <li><a href="产品介绍-2.html">产品介绍</a></li>
+                <li><a href="茶文化-3.html">茶文化</a></li>
+                <li><a href="购买渠道-4.html">购买渠道</a></li>
+                <li><a href="关于我们-5.html">关于我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main>
+        <div class="register-card">
+            <div class="register-header">
+                <h1>创建账号</h1>
+                <p>加入我们，品味千年茶韵</p>
+            </div>
+
+            <form id="registerForm" onsubmit="return validateForm()">
+                <div class="form-group" id="usernameGroup">
+                    <label for="username">用户名 *</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名（2-12个字符）">
+                    <div class="error-message">用户名不能为空，且长度为2-12个字符</div>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label for="email">电子邮箱 *</label>
+                    <input type="email" id="email" name="email" placeholder="请输入有效的电子邮箱">
+                    <div class="error-message">请输入有效的电子邮箱地址</div>
+                </div>
+
+                <div class="form-group" id="phoneGroup">
+                    <label for="phone">手机号码</label>
+                    <input type="tel" id="phone" name="phone" placeholder="选填，用于接收订单通知">
+                    <div class="error-message">请输入11位手机号码</div>
+                </div>
+
+                <div class="form-group" id="passwordGroup">
+                    <label for="password">密码 *</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码（6-20位）">
+                    <div class="error-message">密码不能为空，且长度为6-20位</div>
+                </div>
+
+                <div class="form-group" id="confirmGroup">
+                    <label for="confirmPassword">确认密码 *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="请再次输入密码">
+                    <div class="error-message">两次输入的密码不一致</div>
+                </div>
+
+                <button type="submit" class="btn">立即注册</button>
+            </form>
+
+            <div class="form-footer">
+                已有账号？ <a href="登录-7.html">立即登录</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+              <p>传承和推广茶文化，喜爱茶中珍品。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="product.html">产品介绍</a></li>
+                    <li><a href="culture.html">茶文化</a></li>
+                    <li><a href="purchase.html">购买渠道</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>地址：四川省雅安市蒙顶山茶区</li>
+                    <li>电话：0835-XXXXXXX</li>
+                    <li>邮箱：info@mengdinghuangya.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 学生毕业设计</p>
+        </div>
+    </footer>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            
+            // 获取表单元素
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // 清除所有错误样式
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            
+            // 验证用户名
+            if (username === '' || username.length < 2 || username.length > 12) {
+                document.getElementById('usernameGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // 验证邮箱
+            const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (email === '' || !emailPattern.test(email)) {
+                document.getElementById('emailGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // 验证手机号（如果填写了）
+            if (phone !== '') {
+                const phonePattern = /^1[3-9]\d{9}$/;
+                if (!phonePattern.test(phone)) {
+                    document.getElementById('phoneGroup').classList.add('error');
+                    isValid = false;
+                }
+            }
+            
+            // 验证密码
+            if (password === '' || password.length < 6 || password.length > 20) {
+                document.getElementById('passwordGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // 验证确认密码
+            if (confirmPassword === '' || password !== confirmPassword) {
+                document.getElementById('confirmGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // 这里可以添加提交数据的AJAX请求
+                alert('注册成功！（演示模式）');
+                // 实际项目中可重定向到登录页或首页
+                // window.location.href = 'login.html';
+                return false; // 阻止表单实际提交，演示用
+            }
+            
+            return false; // 阻止表单提交
+        }
+    </script>
+</body>
+</html>
